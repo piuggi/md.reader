@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.app
+md.reader-*/
+.DS_Store
+renderer/renderer.bundle.js
+icon.png
+icon.icns
+*.iconset/

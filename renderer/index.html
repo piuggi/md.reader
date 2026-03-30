@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>md.reader</title>
+
+  <!-- Fonts: DM Serif Display (headings) + Switzer (body) + Geist Mono (code) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=switzer@400,400i,500,500i,600,600i,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Draggable title bar region -->
+  <div class="titlebar" id="titlebar">
+    <div class="titlebar-spacer"></div>
+    <div class="titlebar-filename" id="titlebar-filename"></div>
+    <div class="titlebar-actions">
+      <button class="titlebar-btn" id="btn-find" title="Find in document (⌘F)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="7" cy="7" r="4.5"/>
+          <line x1="10.5" y1="10.5" x2="14" y2="14"/>
+        </svg>
+      </button>
+      <button class="titlebar-btn" id="btn-files" title="File tree (⌘B)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="5" height="12" rx="1"/>
+          <line x1="10" y1="4" x2="14" y2="4"/>
+          <line x1="10" y1="8" x2="14" y2="8"/>
+          <line x1="10" y1="12" x2="14" y2="12"/>
+        </svg>
+      </button>
+      <button class="titlebar-btn" id="btn-theme" title="Toggle theme (⌘⇧T)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M8 2a6 6 0 0 1 0 12V2z" fill="currentColor"/>
+        </svg>
+      </button>
+      <button class="titlebar-btn" id="btn-toc" title="Table of contents (⌘⇧K)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="3" y1="4" x2="13" y2="4"/>
+          <line x1="3" y1="8" x2="10" y2="8"/>
+          <line x1="3" y1="12" x2="7" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- File tree sidebar (always leftmost) -->
+  <aside class="file-tree" id="file-tree">
+    <div class="file-tree-header">
+      <button class="file-tree-up" id="file-tree-up" title="Go to parent folder">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polyline points="2,7 6,3 10,7"/>
+        </svg>
+      </button>
+      <p class="file-tree-title" id="file-tree-title">Files</p>
+      <p class="file-tree-path" id="file-tree-path"></p>
+    </div>
+    <ul class="file-tree-list" id="file-tree-list"></ul>
+  </aside>
+
+  <!-- Table of Contents sidebar (sits to the right of file tree) -->
+  <aside class="toc" id="toc"></aside>
+
+  <!-- Main content -->
+  <main class="content" id="content">
+    <!-- Empty state (shown when no panes have content) -->
+    <div class="empty-state" id="empty-state">
+      <div class="empty-state-inner">
+        <div class="empty-state-icon">
+          <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="8" y="4" width="32" height="40" rx="2"/>
+            <line x1="16" y1="14" x2="32" y2="14"/>
+            <line x1="16" y1="20" x2="28" y2="20"/>
+            <line x1="16" y1="26" x2="32" y2="26"/>
+            <line x1="16" y1="32" x2="24" y2="32"/>
+          </svg>
+        </div>
+        <p class="empty-state-title">md.reader</p>
+        <p class="empty-state-hint">Drop a markdown file here<br>or press <kbd>⌘O</kbd> to open a file, <kbd>⌘⇧O</kbd> for a folder</p>
+      </div>
+    </div>
+    <!-- Panes are created dynamically by renderer.js -->
+  </main>
+
+  <!-- Find bar -->
+  <div class="find-bar" id="find-bar">
+    <input type="text" id="find-input" placeholder="Find in document…" autocomplete="off" spellcheck="false">
+    <span class="find-count" id="find-count"></span>
+    <button class="find-close" id="find-close">✕</button>
+  </div>
+
+  <script src="renderer.bundle.js"></script>
+</body>
+</html>

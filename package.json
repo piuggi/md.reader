@@ -1,0 +1,30 @@
+{
+  "name": "md.reader",
+  "version": "1.0.0",
+  "description": "A beautiful editorial markdown reader — md.reader",
+  "main": "main.js",
+  "scripts": {
+    "build": "esbuild renderer/renderer.js --bundle --outfile=renderer/renderer.bundle.js --platform=browser --format=iife --target=chrome120",
+    "start": "npm run build && electron .",
+    "dev": "node scripts/dev.js",
+    "package": "npm run build && npx @electron/packager . md.reader --platform=darwin --arch=arm64 --icon=icon.icns --overwrite --out=dist"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "highlight.js": "^11.9.0",
+    "marked": "^12.0.0",
+    "marked-gfm-heading-id": "^3.1.3"
+  },
+  "devDependencies": {
+    "@electron/packager": "^19.1.0",
+    "electron": "^29.0.0",
+    "esbuild": "^0.25.0"
+  },
+  "keywords": [
+    "markdown",
+    "reader",
+    "editorial"
+  ],
+  "author": "Chris Piuggi",
+  "license": "MIT"
+}
